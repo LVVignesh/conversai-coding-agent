@@ -1,0 +1,30 @@
+# Environment & Secrets
+.env
+*.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Target Application Directory (if cloned dynamically)
+target/
+
+# Node.js
+node_modules/
+npm-debug.log
+
+# Local development / interview files
+scratch_test.py
+INTERVIEW_NOTES.md
+
+# Local-only files
+scratch_test.py
+INTERVIEW_NOTES.md
+
+# Local-only files
+INTERVIEW_NOTES.md
+scratch_test.py

@@ -88,15 +88,30 @@ Unlike brittle scripts, **zero file paths, patch templates, or domain features a
 
 ## Reference Run / Example Result
 
-> [!NOTE]
-> The following implementation details were **determined dynamically by the LLM at runtime** based on the prompt `"Improve the application so users can better organise and search their notes."` Zero JavaScript code or feature choices were pre-programmed in Python.
+### Example Generated Implementation
 
-1. **Mongoose Schema Update** (`app/models/note.model.js`): Added optional `tags` array field and `category` string field.
-2. **Controller Enhancements** (`app/controllers/note.controller.js`):
-   - Updated `create` and `update` endpoints to handle `tags` and `category`.
-   - Enhanced `findAll` to support query parameters for searching and filtering by keyword (`?query=`), tag (`?tag=`), or category (`?category=`).
-3. **Route Verification** (`app/routes/note.routes.js`): Preserved existing REST routes (`POST /notes`, `GET /notes`, `GET /notes/:noteId`, `PUT /notes/:noteId`, `DELETE /notes/:noteId`).
+For the assignment request:
 
+> "Improve the application so users can better organise and search their notes."
+
+the agent dynamically generated the following solution:
+
+1. **Mongoose Schema Enhancement (`app/models/note.model.js`)**
+   - Added `tags` as an array of strings.
+   - Added `category` with a default value.
+   - Added `priority` with Low, Medium, and High options.
+
+2. **Controller Enhancements (`app/controllers/note.controller.js`)**
+   - Updated create and update operations to support the new organisational fields.
+   - Added configurable sorting when retrieving notes.
+   - Added search and filtering across note content and organisational metadata.
+
+3. **Search Endpoint (`app/routes/note.routes.js`)**
+   - Added `GET /notes/search`.
+   - Supports text search and filtering using tags, category, and priority.
+   - The search route is registered before `/notes/:noteId` to avoid Express route conflicts.
+
+All original CRUD endpoints were preserved.
 ---
 
 ## Validation & Status Reporting
